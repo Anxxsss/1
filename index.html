@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>四月慧子 | 专业摄影师</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft Yahei", sans-serif;
+        }
+        body {
+            overflow: hidden;
+            background: #000;
+        }
+        /* 全屏轮播容器 */
+        .slider-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        /* 轮播图片 */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        /* 轮播遮罩 */
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+        }
+        /* 品牌文字 */
+        .brand-text {
+            position: absolute;
+            bottom: 120px;
+            left: 30px;
+            right: 30px;
+            color: #fff;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+            z-index: 10;
+            text-align: center;
+        }
+        .brand-text h1 {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 12px;
+        }
+        .brand-text p {
+            font-size: 16px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        /* 左右切换按钮 */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .prev-btn {
+            left: 20px;
+        }
+        .next-btn {
+            right: 20px;
+        }
+        /* 轮播指示器 */
+        .indicators {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+        }
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .indicator.active {
+            background: #fff;
+            width: 24px;
+            border-radius: 4px;
+        }
+        /* 右上角登录按钮 */
+        .login-btn-top {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: #fff;
+            font-size: 15px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 30;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .login-btn-top:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        /* 登录弹窗 */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+        .login-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .login-modal.show .login-box {
+            transform: translateY(0);
+        }
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-title h2 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .login-title p {
+            color: #888;
+            font-size: 14px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+        .input-group input {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #999;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.03);
+        }
+        .login-submit-btn {
+            width: 100%;
+            height: 50px;
+            background: #222;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .login-submit-btn:hover {
+            background: #444;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-btn:hover {
+            color: #222;
+        }
+        .tip {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .brand-text {
+                bottom: 100px;
+                left: 20px;
+                right: 20px;
+            }
+            .brand-text h1 {
+                font-size: 32px;
+                letter-spacing: 4px;
+            }
+            .brand-text p {
+                font-size: 14px;
+            }
+            .slider-btn {
+                display: none;
+            }
+            .login-btn-top {
+                top: 15px;
+                right: 15px;
+                padding: 10px 22px;
+                font-size: 14px;
+            }
+            .login-box {
+                padding: 35px 25px;
+                max-width: 100%;
+            }
+            .indicators {
+                bottom: 40px;
+            }
+        }
+        @media (max-width: 480px) {
+            .brand-text h1 {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+            .login-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 全屏轮播 -->
+    <div class="slider-container">
+        <!-- 轮播图片 - 在这里添加/替换你的摄影作品 -->
+        <div class="slide active" style="background-image: url('https://picsum.photos/id/1015/1920/1080')">
+            <div class="slide-overlay"></div>
+        </div>
+        <div class="slide" style="background-image: url('https://picsum.photos/id/1018/1920/1080')">
+            <div class="slide-overlay"></div>
+        </div>
+        <div class="slide" style="background-image: url('https://picsum.photos/id/1039/1920/1080')">
+            <div class="slide-overlay"></div>
+        </div>
+        <div class="slide" style="background-image: url('https://picsum.photos/id/1043/1920/1080')">
+            <div class="slide-overlay"></div>
+        </div>
+        <!-- 品牌文字 -->
+        <div class="brand-text">
+            <h1>四月慧子</h1>
+            <p>用镜头捕捉光影，用照片讲述故事</p>
+        </div>
+        <!-- 左右切换按钮 -->
+        <button class="slider-btn prev-btn" onclick="prevSlide()">&#10094;</button>
+        <button class="slider-btn next-btn" onclick="nextSlide()">&#10095;</button>
+        <!-- 轮播指示器 -->
+        <div class="indicators">
+            <div class="indicator active" onclick="goToSlide(0)"></div>
+            <div class="indicator" onclick="goToSlide(1)"></div>
+            <div class="indicator" onclick="goToSlide(2)"></div>
+            <div class="indicator" onclick="goToSlide(3)"></div>
+        </div>
+    </div>
+    <!-- 右上角登录按钮 -->
+    <button class="login-btn-top" onclick="openLoginModal()">学员登录</button>
+    <!-- 登录弹窗 -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+            <div class="login-title">
+                <h2>学员登录</h2>
+                <p>欢迎进入四月慧子摄影课堂</p>
+            </div>
+            <div class="input-group">
+                <label for="username">学员账号</label>
+                <input type="text" id="username" placeholder="请输入老师发放的账号">
+            </div>
+            <div class="input-group">
+                <label for="pwd">登录密码</label>
+                <input type="password" id="pwd" placeholder="请输入密码">
+            </div>
+            <button class="login-submit-btn" onclick="login()">进入课堂</button>
+            <p class="tip">账号密码由授课老师统一发放<br>如有问题请联系老师获取</p>
+        </div>
+    </div>
+    <script>
+        // 轮播功能（保持不变）
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let slideInterval;
+        function initSlider() {
+            showSlide(currentSlide);
+            startAutoSlide();
+        }
+        function showSlide(index) {
+            if (index >= slides.length) currentSlide = 0;
+            if (index < 0) currentSlide = slides.length - 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+            resetAutoSlide();
+        }
+        function prevSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+            resetAutoSlide();
+        }
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+            resetAutoSlide();
+        }
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 4000); // 4秒切换一次
+        }
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+        document.querySelector('.slider-container').addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        document.querySelector('.slider-container').addEventListener('mouseleave', () => {
+            startAutoSlide();
+        });
+        // 登录弹窗功能（保持不变）
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('show');
+            clearInterval(slideInterval); // 打开弹窗时暂停轮播
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+            startAutoSlide(); // 关闭弹窗时恢复轮播
+        }
+        document.getElementById('loginModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('loginModal')) {
+                closeLoginModal();
+            }
+        });
+
+        // ====================== 新的登录系统（已替换完成） ======================
+        // 生成设备唯一指纹
+        function generateDeviceFingerprint() {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          ctx.textBaseline = 'top';
+          ctx.font = '14px Arial';
+          ctx.fillText('siyuehuizi-fingerprint', 2, 2);
+          
+          const canvasData = canvas.toDataURL();
+          const screenInfo = `${screen.width}x${screen.height}x${screen.colorDepth}`;
+          const userAgent = navigator.userAgent;
+          const language = navigator.language;
+          
+          return btoa(canvasData + screenInfo + userAgent + language).slice(0, 32);
+        }
+
+        // 登录函数（连接Netlify Functions后端）
+        async function login() {
+          const username = document.getElementById('username').value.trim();
+          const password = document.getElementById('pwd').value.trim(); // 注意：这里是pwd不是password
+          const deviceFingerprint = generateDeviceFingerprint();
+
+          if (!username || !password) {
+            alert('请输入账号和密码');
+            return;
+          }
+
+          const loginBtn = document.querySelector('.login-submit-btn');
+          const originalText = loginBtn.textContent;
+          loginBtn.textContent = '登录中...';
+          loginBtn.disabled = true;
+
+          try {
+            const response = await fetch('/.netlify/functions/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username, password, deviceFingerprint })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              localStorage.setItem('isLoggedIn', 'true');
+              localStorage.setItem('currentUser', result.username);
+              window.location.href = 'course.html';
+            } else {
+              alert(result.message);
+            }
+          } catch (error) {
+            alert('网络错误，请检查网络连接后重试');
+          } finally {
+            loginBtn.textContent = originalText;
+            loginBtn.disabled = false;
+          }
+        }
+
+        // 页面加载时检查登录状态
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                window.location.href = 'course.html';
+            }
+            initSlider(); // 初始化轮播
+        });
+
+        // 绑定回车键登录
+        document.getElementById('pwd').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // 退出登录函数（保持不变，供其他页面调用）
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

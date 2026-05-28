@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>四月慧子 | 关于老师</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft Yahei", sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        nav {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s ease;
+        }
+        nav.scrolled {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #222;
+            text-decoration: none;
+        }
+        /* 完全隐藏桌面端水平导航 */
+        .nav-links {
+            display: none !important;
+        }
+        .about-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: #fff;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .avatar {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .about-text h2 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .about-text .title {
+            color: #888;
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+        .about-text p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .about-text ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        footer {
+            background: #fff;
+            border-top: 1px solid #eee;
+            padding: 30px 20px;
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-top: 80px;
+        }
+        footer p {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        /* ====================== 全平台汉堡菜单样式 ====================== */
+        .hamburger {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #222;
+            cursor: pointer;
+            padding: 8px;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 200;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background: #fff;
+        }
+        .mobile-menu-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #222;
+        }
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #666;
+            cursor: pointer;
+            padding: 8px;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+        .close-menu:hover {
+            transform: scale(1.1);
+        }
+        .mobile-nav-links {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .mobile-nav-links a {
+            display: block;
+            padding: 16px 0;
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            border-bottom: 1px solid #f5f5f5;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav-links a:hover {
+            color: #222;
+            padding-left: 8px;
+            background: #fafafa;
+        }
+        .mobile-logout-btn {
+            margin-top: 20px;
+            padding: 12px 20px !important;
+            background: #f5f5f5;
+            border-radius: 6px;
+            text-align: center;
+            color: #666 !important;
+            border: none !important;
+        }
+        .mobile-logout-btn:hover {
+            background: #e53935;
+            color: #fff !important;
+            padding-left: 0 !important;
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 15px 20px;
+            }
+            .logo {
+                font-size: 20px;
+            }
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                padding: 30px 20px;
+            }
+            .avatar {
+                width: 160px;
+                height: 160px;
+            }
+            .about-text h2 {
+                font-size: 26px;
+            }
+            .about-text .title {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+            .about-text ul {
+                margin-left: 0;
+                list-style: none;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 20px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 全局导航栏（全平台汉堡菜单） -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="course.html" class="logo">四月慧子</a>
+            <!-- 汉堡按钮（电脑+手机都显示） -->
+            <button class="hamburger" id="hamburger" aria-label="打开菜单">☰</button>
+        </div>
+        
+        <!-- 全屏滑动菜单 -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <span class="mobile-menu-title">导航菜单</span>
+                <button class="close-menu" id="closeMenu" aria-label="关闭菜单">✕</button>
+            </div>
+            <div class="mobile-nav-links">
+                <a href="about.html">关于老师</a>
+                <a href="gallery.html">作品展示</a>
+                <a href="basic.html">基础入门</a>
+                <a href="advanced.html">进阶提升</a>
+                <a href="portrait.html">人像专题</a>
+                <a href="landscape.html">风光专题</a>
+                <a href="javascript:logout()" class="mobile-logout-btn">退出登录</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 关于老师内容 -->
+    <section class="about-section">
+        <h2 class="section-title">关于老师</h2>
+        <div class="about-container">
+            <img src="https://picsum.photos/id/64/400/400" alt="四月慧子" class="avatar">
+            <div class="about-text">
+                <h2>四月慧子</h2>
+                <p class="title">职业摄影师 | 8年摄影教学经验</p>
+                <p>专注人像与风光摄影，擅长用细腻的光影捕捉生活中的美好瞬间。曾为多家知名品牌拍摄商业作品，作品多次入选国内外摄影展。</p>
+                <p>教学理念：拒绝枯燥理论，坚持实操为主。已帮助3000+零基础学员掌握摄影技巧，拍出有温度、有故事的照片。</p>
+                <h3 style="margin: 24px 0 12px;">擅长领域</h3>
+                <ul>
+                    <li>人像摄影（日系、复古、情绪）</li>
+                    <li>风光摄影（日出日落、星空、城市风光）</li>
+                    <li>后期调色（LR/PS基础到进阶）</li>
+                    <li>商业摄影（产品、活动）</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2025 四月慧子摄影工作室 | 学员专属学习平台</p>
+        <p>课程内容仅供学员学习使用，禁止转载分享</p>
+    </footer>
+
+    <script>
+        // ====================== 登录状态检查 ======================
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // 退出登录函数
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ====================== 全平台汉堡菜单功能 ======================
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
+
+        // 打开菜单
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden'; // 禁止背景滚动
+        });
+
+        // 关闭菜单
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = ''; // 恢复背景滚动
+        }
+
+        closeMenu.addEventListener('click', closeMobileMenu);
+
+        // 点击菜单项后自动关闭菜单
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // 点击菜单外的区域关闭菜单
+        document.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                closeMobileMenu();
+            }
+        });
+
+        // ESC键关闭菜单
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+
+        // ====================== 学员专属水印 ======================
+        function addWatermark() {
+          const username = localStorage.getItem('currentUser') || '未知用户';
+          const currentTime = new Date().toLocaleString('zh-CN', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          const watermarkText = `四月慧子课程 | ${username} | ${currentTime}`;
+          
+          // 创建水印容器
+          const watermarkContainer = document.createElement('div');
+          watermarkContainer.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.06;
+            background-repeat: repeat;
+          `;
+
+          // 创建水印图案
+          const canvas = document.createElement('canvas');
+          canvas.width = 400;
+          canvas.height = 300;
+          const ctx = canvas.getContext('2d');
+          
+          ctx.rotate(-20 * Math.PI / 180);
+          ctx.font = '14px "PingFang SC", "Microsoft Yahei", sans-serif';
+          ctx.fillStyle = '#000000';
+          ctx.fillText(watermarkText, 50, 150);
+          
+          watermarkContainer.style.backgroundImage = `url(${canvas.toDataURL()})`;
+          document.body.appendChild(watermarkContainer);
+        }
+
+        // 页面加载完成后添加水印
+        document.addEventListener('DOMContentLoaded', addWatermark);
+    </script>
+</body>
+</html>
